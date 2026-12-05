@@ -58,6 +58,14 @@ html[data-industry="3"] .hero-figure { background: color-mix(in oklch, var(--acc
 .run-choice { text-align: left; display: grid; gap: 3px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); color: var(--fg); }
 .run-choice[aria-pressed=true] { border-left: 4px solid var(--accent); padding-left: 9px; background: var(--panel-strong); }
 .signed-note { padding: 13px 16px; background: var(--panel-strong); margin: 12px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.merge-panel { margin-bottom: 20px; }
+.merge-head { display: flex; justify-content: space-between; gap: 16px; align-items: start; }
+.merge-head p { margin-bottom: 0; max-width: 78ch; }
+.merge-grid { display: grid; gap: 14px; grid-template-columns: repeat(3,minmax(0,1fr)); margin-top: 16px; }
+.merge-checks { list-style: none; padding: 0; margin: 16px 0 0; border-top: 1px solid var(--line); }
+.merge-checks li { display: flex; justify-content: space-between; gap: 14px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.merge-checks p { margin: 3px 0 0; overflow-wrap: anywhere; }
+@media (max-width: 720px) { .merge-grid { grid-template-columns: minmax(0,1fr); } }
 @media (max-width: 980px) {
   .masthead { gap: 16px; padding-inline: 23px; }
   .masthead nav { gap: 14px; justify-content: start; }

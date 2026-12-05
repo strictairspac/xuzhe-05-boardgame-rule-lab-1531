@@ -1,3 +1,5 @@
+import { resolveName } from '../core/aliases'
+import type { Aliases } from '../core/aliases'
 import type { Finding, Item, Parameters, Result } from '../core/types'
 
 type Edge = { id: string; from: string; to: string; action: string }
@@ -21,12 +23,17 @@ function search(start: string, edges: Edge[]): Map<string, Edge | null> {
   return parents
 }
 
-export function evaluate(items: Item[], p: Parameters): Result {
-  const start = String(p.start).trim()
-  const finish = String(p.finish).trim()
+export function evaluate(items: Item[], p: Parameters, aliases: Aliases = {}): Result {
+  const start = resolveName(aliases, String(p.start))
+  const finish = resolveName(aliases, String(p.finish))
   const weather = String(p.weather)
   const active = items.filter(item => item.values.when === '任何' || weather === '合并审阅' || item.values.when === weather)
-    .map(({ id, values }) => ({ id, from: String(values.from).trim(), to: String(values.to).trim(), action: String(values.action).trim() }))
+    .map(({ id, values }) => ({
+      id,
+      from: resolveName(aliases, String(values.from)),
+      to: resolveName(aliases, String(values.to)),
+      action: String(values.action).trim(),
+    }))
     .filter(edge => edge.from && edge.to && edge.action)
   const reachable = search(start, active)
   const finishable = search(finish, active.map(edge => ({ ...edge, from: edge.to, to: edge.from })))
